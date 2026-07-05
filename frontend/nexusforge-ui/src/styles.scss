@@ -1,25 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
+/* ── Shared tokens (theme-independent) ─────────────────────────── */
 :root {
   --nf-font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --nf-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-
-  /* Dark theme - enterprise deep blue-gray */
-  --nf-bg-base: #080b12;
-  --nf-bg-surface: #0e1220;
-  --nf-bg-elevated: #141927;
-  --nf-bg-hover: #1a2035;
-  --nf-bg-active: #1f2640;
-  --nf-bg-selection: rgba(91, 108, 246, 0.15);
-
-  --nf-text-primary: #e4e8f4;
-  --nf-text-secondary: #8b93b5;
-  --nf-text-muted: #4a5170;
-  --nf-text-accent: #7c8ef7;
-
-  --nf-border: rgba(255, 255, 255, 0.06);
-  --nf-border-strong: rgba(255, 255, 255, 0.11);
-  --nf-border-accent: rgba(91, 108, 246, 0.4);
 
   --nf-primary: #5b6cf6;
   --nf-primary-hover: #6b7cf7;
@@ -42,10 +26,90 @@
   --nf-radius-md: 10px;
   --nf-radius-lg: 14px;
   --nf-radius-xl: 20px;
+}
 
-  --nf-shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
-  --nf-shadow-md: 0 4px 16px rgba(0,0,0,0.5);
-  --nf-shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+/* ── Dark theme (default) ──────────────────────────────────────── */
+:root,
+[data-theme='dark'] {
+  --nf-bg-base: #080b12;
+  --nf-bg-surface: #0e1220;
+  --nf-bg-elevated: #141927;
+  --nf-bg-hover: #1a2035;
+  --nf-bg-active: #1f2640;
+  --nf-bg-selection: rgba(91, 108, 246, 0.15);
+
+  --nf-text-primary: #e4e8f4;
+  --nf-text-secondary: #8b93b5;
+  --nf-text-muted: #4a5170;
+  --nf-text-accent: #7c8ef7;
+
+  --nf-border: rgba(255, 255, 255, 0.06);
+  --nf-border-strong: rgba(255, 255, 255, 0.11);
+  --nf-border-subtle: rgba(255, 255, 255, 0.04);
+  --nf-border-accent: rgba(91, 108, 246, 0.4);
+
+  --nf-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --nf-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --nf-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+
+  --nf-code-bg: #0a0d18;
+  --nf-overlay: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* ── Light theme ─────────────────────────────────────────────────── */
+[data-theme='light'] {
+  --nf-bg-base: #f3f5fa;
+  --nf-bg-surface: #ffffff;
+  --nf-bg-elevated: #eef1f8;
+  --nf-bg-hover: #e4e9f4;
+  --nf-bg-active: #d8dff0;
+  --nf-bg-selection: rgba(91, 108, 246, 0.14);
+
+  --nf-text-primary: #111827;
+  --nf-text-secondary: #4b5563;
+  --nf-text-muted: #9ca3af;
+  --nf-text-accent: #4338ca;
+
+  --nf-primary-dim: rgba(91, 108, 246, 0.1);
+  --nf-accent-dim: rgba(34, 211, 238, 0.12);
+  --nf-success-dim: rgba(16, 185, 129, 0.1);
+  --nf-warning-dim: rgba(245, 158, 11, 0.1);
+  --nf-error-dim: rgba(239, 68, 68, 0.1);
+  --nf-info-dim: rgba(59, 130, 246, 0.1);
+
+  --nf-border: rgba(0, 0, 0, 0.08);
+  --nf-border-strong: rgba(0, 0, 0, 0.12);
+  --nf-border-subtle: rgba(0, 0, 0, 0.05);
+  --nf-border-accent: rgba(91, 108, 246, 0.35);
+
+  --nf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --nf-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --nf-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+  --nf-code-bg: #f0f2f8;
+  --nf-overlay: rgba(15, 23, 42, 0.45);
+  color-scheme: light;
+}
+
+/* ── Shorthand aliases used by feature components ────────────────── */
+:root,
+[data-theme='dark'],
+[data-theme='light'] {
+  --text: var(--nf-text-primary);
+  --text-muted: var(--nf-text-muted);
+  --text-secondary: var(--nf-text-secondary);
+  --bg-base: var(--nf-bg-base);
+  --bg-panel: var(--nf-bg-surface);
+  --bg-hover: var(--nf-bg-hover);
+  --bg-elevated: var(--nf-bg-elevated);
+  --primary: var(--nf-primary);
+  --accent: var(--nf-accent);
+  --border: var(--nf-border);
+  --border-strong: var(--nf-border-strong);
+  --border-subtle: var(--nf-border-subtle);
+  --success: var(--nf-success);
+  --error: var(--nf-error);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -58,6 +122,7 @@ html, body {
   background: var(--nf-bg-base);
   color: var(--nf-text-primary);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Scrollbar */
@@ -72,23 +137,23 @@ html, body {
   padding: 7px 16px; border: none; border-radius: var(--nf-radius-sm);
   font-family: var(--nf-font-sans); font-size: 13px; font-weight: 500;
   cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
-  
+
   &.primary {
     background: var(--nf-primary); color: white;
     &:hover { background: var(--nf-primary-hover); }
     &:active { transform: scale(0.98); }
   }
-  
+
   &.ghost {
     background: transparent; color: var(--nf-text-secondary);
     border: 1px solid var(--nf-border-strong);
     &:hover { background: var(--nf-bg-hover); color: var(--nf-text-primary); }
   }
-  
+
   &.danger {
     background: var(--nf-error-dim); color: var(--nf-error);
-    border: 1px solid rgba(239,68,68,0.2);
-    &:hover { background: rgba(239,68,68,0.2); }
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    &:hover { background: rgba(239, 68, 68, 0.2); }
   }
 
   &:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -100,7 +165,7 @@ html, body {
   background: var(--nf-bg-elevated); color: var(--nf-text-primary);
   border: 1px solid var(--nf-border-strong); border-radius: var(--nf-radius-sm);
   font-family: var(--nf-font-sans); font-size: 13px;
-  outline: none; transition: border 0.15s;
+  outline: none; transition: border 0.15s, background 0.15s;
   &::placeholder { color: var(--nf-text-muted); }
   &:focus { border-color: var(--nf-primary); }
 }
@@ -136,12 +201,10 @@ html, body {
   display: inline-block;
 }
 
-/* Pulse animation */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
 }
 .nf-pulse { animation: pulse 1.4s ease-in-out infinite; }
 
-/* Glow effect on primary elements */
 .nf-glow { box-shadow: 0 0 20px rgba(91, 108, 246, 0.25); }

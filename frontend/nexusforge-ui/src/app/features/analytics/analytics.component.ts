@@ -203,7 +203,7 @@ interface AuditEntry {
       color: var(--text-muted);
       border-bottom: 1px solid var(--border);
     }
-    .audit-table td { padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .audit-table td { padding: 10px 16px; border-bottom: 1px solid var(--border-subtle); }
     .audit-table tr:last-child td { border-bottom: none; }
     .audit-table tr:hover td { background: var(--bg-hover); }
     .td-time { font-family: monospace; font-size: 12px; color: var(--text-muted); white-space: nowrap; }

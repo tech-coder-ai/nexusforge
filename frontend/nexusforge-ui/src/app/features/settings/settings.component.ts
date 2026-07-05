@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { ThemeService, ThemeMode } from '../../core/services/theme.service';
 
 interface Provider {
   id: string;
@@ -306,9 +307,9 @@ interface Pipeline {
               </thead>
               <tbody>
                 <tr *ngFor="let u of users()">
-                  <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.04);font-weight:500;">{{ u.username }}</td>
-                  <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text-muted);">{{ u.email }}</td>
-                  <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.04);">
+                  <td style="padding:10px 16px;border-bottom:1px solid var(--border-subtle);font-weight:500;">{{ u.username }}</td>
+                  <td style="padding:10px 16px;border-bottom:1px solid var(--border-subtle);color:var(--text-muted);">{{ u.email }}</td>
+                  <td style="padding:10px 16px;border-bottom:1px solid var(--border-subtle);">
                     <select class="nf-input" style="width:auto;padding:4px 8px;font-size:12px;"
                       [ngModel]="u.role" (ngModelChange)="changeUserRole(u, $event)">
                       <option value="admin">admin</option>
@@ -316,7 +317,7 @@ interface Pipeline {
                       <option value="viewer">viewer</option>
                     </select>
                   </td>
-                  <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.04);">
+                  <td style="padding:10px 16px;border-bottom:1px solid var(--border-subtle);">
                     <button class="action-btn" (click)="toggleUserActive(u)">
                       {{ u.is_active ? 'Active — deactivate' : 'Inactive — activate' }}
                     </button>
@@ -420,8 +421,24 @@ interface Pipeline {
         <!-- ── ACCOUNT TAB ── -->
         <div *ngIf="activeTab === 'account'">
           <div class="section-head">
-            <div class="section-title">Account</div>
+            <div>
+              <div class="section-title">Account</div>
+              <div class="section-sub">Password and appearance preferences.</div>
+            </div>
           </div>
+
+          <div class="account-card appearance-card">
+            <div class="appearance-title">Appearance</div>
+            <div class="theme-options">
+              <button *ngFor="let opt of themeOptions" type="button" class="theme-option"
+                [class.active]="theme.mode() === opt.id" (click)="setTheme(opt.id)">
+                <span class="theme-option-icon">{{ opt.icon }}</span>
+                <span class="theme-option-label">{{ opt.label }}</span>
+                <span class="theme-option-desc">{{ opt.desc }}</span>
+              </button>
+            </div>
+          </div>
+
           <div class="account-card">
             <div class="field">
               <label>Current Password</label>
@@ -531,7 +548,7 @@ interface Pipeline {
     /* Modal */
     .modal-overlay {
       position: fixed; inset: 0;
-      background: rgba(0,0,0,0.6);
+      background: var(--nf-overlay);
       display: flex; align-items: center; justify-content: center;
       z-index: 1000;
     }
@@ -672,11 +689,25 @@ interface Pipeline {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 24px;
-      max-width: 400px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      margin-bottom: 16px;
     }
+    .appearance-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .theme-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .theme-option {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      padding: 14px; border-radius: 10px; cursor: pointer; text-align: left;
+      background: var(--bg-base); border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .theme-option:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+    .theme-option.active { border-color: var(--primary); background: var(--nf-primary-dim, rgba(91,108,246,0.12)); }
+    .theme-option-icon { font-size: 20px; line-height: 1; }
+    .theme-option-label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .theme-option-desc { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
 
     /* Buttons */
     .nf-btn { padding: 8px 16px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: var(--bg-hover); color: var(--text); transition: all 0.15s; }
@@ -730,7 +761,13 @@ export class SettingsComponent implements OnInit {
 
   pwForm = { current: '', next: '', confirm: '' };
 
-  constructor(private http: HttpClient) {}
+  themeOptions: { id: ThemeMode; label: string; desc: string; icon: string }[] = [
+    { id: 'dark', label: 'Dark', desc: 'Deep blue-gray', icon: '🌙' },
+    { id: 'light', label: 'Light', desc: 'Clean & bright', icon: '☀️' },
+    { id: 'system', label: 'System', desc: 'Match OS setting', icon: '💻' },
+  ];
+
+  constructor(private http: HttpClient, public theme: ThemeService) {}
 
   ngOnInit() {
     this.loadProviders();
@@ -739,6 +776,10 @@ export class SettingsComponent implements OnInit {
     this.loadTokens();
     this.loadTemplates();
     this.loadUsers();
+  }
+
+  setTheme(mode: ThemeMode) {
+    this.theme.setMode(mode);
   }
 
   // ── Prompt templates ────────────────────────────────────────

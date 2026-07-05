@@ -25,11 +25,11 @@ import { ToastService } from '../../services/toast.service';
     .toast {
       display: flex; align-items: center; gap: 10px;
       padding: 12px 14px; border-radius: 10px;
-      background: var(--bg-panel, #0e1420);
-      border: 1px solid var(--border, rgba(255,255,255,0.08));
-      color: var(--text, #e2e8f0); font-size: 13px;
+      background: var(--nf-bg-surface, #0e1420);
+      border: 1px solid var(--nf-border, rgba(255,255,255,0.08));
+      color: var(--nf-text-primary, #e2e8f0); font-size: 13px;
       cursor: pointer; animation: toast-in 0.25s ease;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      box-shadow: var(--nf-shadow-md);
     }
     .toast-success { border-left: 3px solid #22d36e; }
     .toast-error { border-left: 3px solid #f87171; }

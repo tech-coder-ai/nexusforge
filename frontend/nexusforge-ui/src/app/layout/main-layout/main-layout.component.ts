@@ -3,6 +3,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/rou
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../core/services/auth.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 interface NavItem {
   icon: string; label: string; route: string; badge?: number;
@@ -84,6 +85,14 @@ interface NavItem {
         </div>
       </div>
       <div class="topbar-right">
+        <button class="theme-btn" (click)="theme.toggle()" [title]="theme.resolved() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+          <svg *ngIf="theme.resolved() === 'dark'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg *ngIf="theme.resolved() === 'light'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
         <div class="status-dot" title="Connected"></div>
         <div class="system-badge">
           <span class="badge-dot"></span> System Online
@@ -186,7 +195,15 @@ interface NavItem {
       padding: 0 24px; flex-shrink: 0;
     }
     .breadcrumb-text { font-size: 15px; font-weight: 600; color: var(--nf-text-primary); }
-    .topbar-right { display: flex; align-items: center; gap: 16px; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .theme-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--nf-bg-hover); border: 1px solid var(--nf-border);
+      color: var(--nf-text-secondary); cursor: pointer;
+      transition: all 0.15s;
+      &:hover { color: var(--nf-text-primary); border-color: var(--nf-border-strong); }
+    }
     .system-badge {
       display: flex; align-items: center; gap: 6px;
       font-size: 11px; color: var(--nf-success);
@@ -221,7 +238,7 @@ export class MainLayoutComponent {
     },
   ];
 
-  constructor(public auth: AuthService, private router: Router) {}
+  constructor(public auth: AuthService, public theme: ThemeService, private router: Router) {}
 
   userInitials = computed(() => {
     const u = this.auth.currentUser();
