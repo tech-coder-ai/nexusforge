@@ -1,0 +1,22 @@
+# Python / backend
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.env
+backend/data/
+backend/*.db
+
+# Node / frontend
+frontend/nexusforge-ui/node_modules/
+frontend/nexusforge-ui/dist/
+frontend/nexusforge-ui/.angular/
+
+# Production UI bundle (built by start.sh / ng build)
+backend/static/
+
+# OS / IDE
+.DS_Store
+.idea/
+*.pyc
+.env

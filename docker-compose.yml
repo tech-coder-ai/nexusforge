@@ -1,0 +1,41 @@
+# ═══════════════════════════════════════════════════════════════
+#  NexusForge — Docker Compose
+#
+#  Dev (SQLite):        docker compose up
+#  Prod (PostgreSQL):   docker compose --profile postgres up -d
+# ═══════════════════════════════════════════════════════════════
+services:
+  app:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key-change-in-production}
+      DATABASE_URL: ${DATABASE_URL:-sqlite+aiosqlite:///./data/nexusforge.db}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-changeme123}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8000}
+    volumes:
+      - nexus_data:/app/data
+      - ./backend/capabilities:/app/capabilities
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexus}
+      POSTGRES_DB: nexusforge
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  nexus_data:
+  pg_data:
